@@ -1,0 +1,419 @@
+/* Bố cục tham chiếu trang quản trị NovaTech của Vũ Văn Đạt. */
+.admin-page {
+  --admin-bg: #f4f6f9;
+  --admin-surface: #fff;
+  --admin-border: #dfe4ec;
+  --admin-ink: #192338;
+  --admin-muted: #56657a;
+  --admin-blue: #1765b6;
+  --admin-blue-soft: #e9f1fb;
+  --admin-radius: 12px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+.admin-skip {
+  position: fixed;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--admin-ink);
+  color: white;
+  transform: translateY(-150%);
+}
+
+.admin-skip:focus {
+  transform: none;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 30px 16px;
+  background: var(--admin-surface);
+  border-right: 1px solid var(--admin-border);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 12px 36px;
+  color: var(--admin-ink);
+}
+
+.admin-brand-mark {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--admin-blue);
+  color: white;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.admin-brand strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
+.admin-brand small {
+  display: block;
+  margin-top: 5px;
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.10em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  color: var(--admin-muted);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.admin-nav a i {
+  width: 17px;
+  text-align: center;
+}
+
+.admin-nav a:hover,
+.admin-nav a[aria-current="page"] {
+  background: var(--admin-blue-soft);
+  color: var(--admin-blue);
+}
+
+.admin-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.admin-workspace {
+  min-width: 0;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 14px clamp(20px, 4vw, 40px);
+  border-bottom: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+}
+
+.admin-breadcrumb,
+.admin-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.admin-breadcrumb strong {
+  color: var(--admin-ink);
+  letter-spacing: 0.07em;
+}
+
+.admin-top-actions a,
+.admin-link {
+  color: var(--admin-blue);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.admin-top-actions a:hover,
+.admin-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.admin-content {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 38px clamp(20px, 4vw, 40px) 56px;
+}
+
+.admin-intro {
+  margin-bottom: 26px;
+}
+
+.admin-intro h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.admin-intro p,
+.admin-panel-header p {
+  margin-top: 8px;
+  color: var(--admin-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-metric,
+.admin-panel {
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+}
+
+.admin-metric {
+  min-width: 0;
+  padding: 20px 22px;
+}
+
+.admin-metric dt {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--admin-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.admin-metric dt i {
+  color: #516d92;
+}
+
+.admin-metric dd {
+  margin-top: 16px;
+  font-size: 31px;
+  font-weight: 740;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.admin-panel-header {
+  padding: 20px 22px;
+}
+
+.admin-panel-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-panel-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.admin-pending-list {
+  margin: 0 22px 16px;
+  list-style: none;
+}
+
+.admin-pending-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--admin-border);
+}
+
+.admin-notice {
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border: 1px solid #cddff5;
+  border-radius: 8px;
+  background: var(--admin-blue-soft);
+  color: #194b80;
+  font-size: 14px;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--admin-border);
+  border-radius: 0 0 var(--admin-radius) var(--admin-radius);
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.admin-table thead {
+  background: #f8fafd;
+  color: var(--admin-muted);
+  font-size: 12px;
+  letter-spacing: 0.025em;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--admin-border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.admin-table thead th:first-child,
+.admin-table tbody th {
+  padding-left: 22px;
+}
+
+.admin-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:target {
+  background: var(--admin-blue-soft);
+}
+
+.admin-table tbody th {
+  width: 36%;
+}
+
+.admin-article {
+  color: var(--admin-ink);
+  font-weight: 650;
+}
+
+a.admin-article:hover {
+  color: var(--admin-blue);
+  text-decoration: underline;
+}
+
+.admin-table small {
+  display: block;
+  margin-top: 4px;
+  color: var(--admin-muted);
+  font-weight: 400;
+}
+
+.admin-preview {
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+.admin-preview summary {
+  color: var(--admin-blue);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.admin-preview p {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.admin-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #edf1f5;
+  color: #47566a;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-status-pending { background: #fff3d9; color: #79510a; }
+.admin-status-published { background: #e7f6ee; color: #186242; }
+.admin-status-rejected { background: #fdeceb; color: #a33530; }
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-actions button,
+.admin-actions select {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--admin-border);
+  border-radius: 7px;
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin-actions button {
+  border-color: var(--admin-blue);
+  background: var(--admin-blue);
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.admin-actions button:hover { background: #13539a; }
+.admin-actions .admin-secondary { border-color: var(--admin-border); background: white; color: var(--admin-ink); }
+.admin-actions .admin-secondary:hover { background: #fdeceb; color: #a33530; }
+.admin-muted { color: var(--admin-muted); }
+
+.admin-page :focus-visible {
+  outline: 2px solid var(--admin-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .admin-page { display: block; }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    padding: 14px 16px 8px;
+    border-right: 0;
+  }
+
+  .admin-brand { margin: 0 0 12px; }
+  .admin-nav { display: flex; flex-wrap: wrap; }
+  .admin-nav a { padding-inline: 10px; font-size: 13px; }
+  .admin-topbar { min-height: 52px; padding: 9px 16px; border-top: 1px solid var(--admin-border); }
+  .admin-top-actions { justify-content: flex-end; }
+  .admin-top-actions a { font-size: 12px; }
+  .admin-content { padding: 26px 16px 48px; }
+}
+
+@media (max-width: 420px) {
+  .admin-summary { gap: 10px; }
+  .admin-metric { padding: 15px 12px; }
+  .admin-metric dt { font-size: 13px; }
+  .admin-metric dd { font-size: 26px; }
+  .admin-panel-header { padding: 16px; }
+}

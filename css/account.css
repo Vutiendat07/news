@@ -1,0 +1,279 @@
+/* Vũ Văn Đạt — Bố cục và định dạng chung cho Đăng ký và Profile. */
+.account-page {
+  --account-ink: #141414;
+  --account-muted: #555;
+  --account-rule: #dedede;
+  --account-surface: #f7f7f5;
+  --account-red: #bb1919;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.account-layout.container {
+  width: 100%;
+  max-width: 1056px;
+  flex: 1;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-content: start;
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 76px) 20px clamp(40px, 7vw, 88px);
+}
+
+.account-intro {
+  border-top: 3px solid var(--account-ink);
+  padding-top: 20px;
+}
+
+.account-intro h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.account-intro p {
+  margin-top: 16px;
+  color: var(--account-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.account-link {
+  color: var(--account-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-link:hover {
+  color: var(--account-red);
+}
+
+.account-panel {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 36px);
+  background: var(--account-surface);
+  border: 1px solid var(--account-rule);
+  border-top: 3px solid var(--account-red);
+}
+
+.account-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.account-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.account-field-wide,
+.account-submit {
+  grid-column: 1 / -1;
+}
+
+.account-field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.account-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #a4a4a4;
+  border-radius: 0;
+  background: #fff;
+  color: var(--account-ink);
+  font: inherit;
+}
+
+.account-field small {
+  color: var(--account-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.account-submit {
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--account-ink);
+  background: var(--account-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-submit:hover {
+  background: #333;
+}
+
+.account-field :is(input, select, textarea):focus-visible,
+.account-submit:focus-visible,
+.account-link:focus-visible {
+  outline: 2px solid var(--account-red);
+  outline-offset: 3px;
+}
+
+.account-errors {
+  margin-bottom: 20px;
+  padding: 12px 14px 12px 30px;
+  border-left: 3px solid var(--account-red);
+  background: #fff1ee;
+  color: #891515;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--account-rule);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-name strong {
+  display: block;
+  font-size: 19px;
+}
+
+.profile-name .profile-handle {
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.profile-panel h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.profile-details {
+  margin-top: 16px;
+}
+
+.profile-detail {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr);
+  gap: 8px 16px;
+  align-items: baseline;
+  border-top: 1px solid var(--account-rule);
+  padding: 15px 0;
+}
+
+.profile-detail:last-child {
+  padding-bottom: 0;
+}
+
+.profile-detail dt {
+  color: var(--account-muted);
+  font-size: 14px;
+}
+
+.profile-detail dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.account-page .header-logout {
+  color: var(--account-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.account-page .header-logout:hover {
+  text-decoration: underline;
+}
+
+.account-page .site-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  main.account-layout.container {
+    max-width: 592px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .account-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .account-page .header-left {
+    gap: 4px;
+  }
+
+  .account-page .header-left > i,
+  .account-page .header-name {
+    display: none;
+  }
+
+  .account-page .header-left > a,
+  .account-page .topic {
+    font-size: 12px;
+  }
+
+  .account-page .header-left .btn,
+  .account-page .icon-btn {
+    padding: 7px;
+  }
+
+  .account-page .header-bar {
+    padding-inline: 12px;
+  }
+
+  .account-page .logo {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+
+  .account-page .icon-btn {
+    gap: 6px;
+  }
+
+  .account-page .icon-btn i {
+    font-size: 16px;
+  }
+
+  .account-page .topic-nav .container,
+  .account-page .follow-us {
+    flex-wrap: wrap;
+  }
+
+  .account-page .topic {
+    padding: 10px 7px;
+  }
+
+  .account-page .follow-us .wrap {
+    margin-left: 0;
+    gap: 22px;
+  }
+}
+
+.account-field textarea { resize: vertical; }
